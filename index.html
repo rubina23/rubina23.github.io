@@ -4,6 +4,388 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rubina Begum — AI/ML & RAG Portfolio</title>
+  <meta name="description" content="Rubina Begum — M.Sc. (Engg.) Candidate in CSE, Lecturer, and AI/ML researcher focusing on RAG and Medical QA." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0f766e;
+      --accent-soft: rgba(15, 118, 110, 0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #0b0f17;
+      --surface: #121824;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --border: #1e293b;
+      --accent: #2dd4bf;
+      --accent-soft: rgba(45, 212, 191, 0.12);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+    /* Sticky top bar (reference-inspired) */
+    header {
+      position: sticky; top: 0; z-index: 30;
+      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; min-height: 60px; flex-wrap: wrap;
+    }
+    .brand { font-weight: 700; text-decoration: none; font-size: 1rem; letter-spacing: -0.01em; }
+    .nav-links { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+    .nav-links a { text-decoration: none; font-size: 0.84rem; color: var(--muted); font-weight: 500; }
+    .nav-links a:hover { color: var(--accent); }
+    .theme-btn {
+      padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    }
+    .theme-btn:hover { border-color: var(--accent); }
+
+    /* Sections */
+    .hero { padding: 56px 0 36px; }
+    .hero h1 { font-size: clamp(2.2rem, 4.5vw, 3.2rem); margin: 0 0 12px; letter-spacing: -0.03em; line-height: 1.1; }
+    .hero .role { font-size: 1.05rem; color: var(--muted); max-width: 72ch; margin: 0 0 10px; }
+    .hero .subrole { font-size: 0.94rem; color: var(--accent); font-weight: 600; margin: 0 0 20px; }
+    .cta-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px;
+      border-radius: 8px; border: 1px solid var(--border); background: var(--surface);
+      text-decoration: none; font-size: 0.88rem; font-weight: 600; cursor: pointer; color: var(--text);
+    }
+    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    [data-theme="dark"] .btn-primary { color: #05201d; }
+
+    section { padding: 40px 0; border-top: 1px solid var(--border); }
+    h2 { font-size: 1.45rem; margin: 0 0 6px; letter-spacing: -0.02em; }
+    .sec-note { color: var(--muted); font-size: 0.92rem; margin: 0 0 18px; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 18px 20px; margin-bottom: 12px;
+    }
+    .card-top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; }
+    .card-title { font-weight: 700; font-size: 1rem; }
+    .meta { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--muted); }
+    .desc { color: var(--muted); font-size: 0.93rem; margin: 8px 0 0; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .pill {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.75rem;
+      padding: 4px 9px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); color: var(--muted);
+    }
+
+    .toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .search {
+      flex: 1; min-width: 210px; padding: 8px 12px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    }
+    .chip {
+      padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted); font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    }
+    .chip.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+
+    .pipeline { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 12px 0; }
+    .stage {
+      padding: 10px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); text-align: left; cursor: pointer; font-size: 0.84rem; font-weight: 600;
+    }
+    .stage.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+    pre {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+      padding: 12px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; margin: 10px 0 0;
+    }
+
+    .repo-link {
+      display: flex; justify-content: space-between; align-items: center;
+      text-decoration: none; padding: 12px 14px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface);
+    }
+    .repo-link:hover { border-color: var(--accent); }
+
+    footer { border-top: 1px solid var(--border); padding: 26px 0 42px; color: var(--muted); font-size: 0.88rem; }
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+      .pipeline { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top">Rubina Begum</a>
+      <nav class="nav-links">
+        <a href="#experience">Experience</a>
+        <a href="#research">Research</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#writing">Writing</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="theme-btn" id="themeBtn" type="button">Dark / Light</button>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero" style="border-top:none;">
+      <h1>Hi, I'm Rubina Begum</h1>
+      <p class="role">
+        M.Sc. (Engg.) Candidate in Computer Science and Engineering | Lecturer with 6+ years of ICT teaching experience | Researcher in Retrieval-Augmented Generation (RAG) & Healthcare AI
+      </p>
+      <p class="subrole">
+        Thesis Focus: Hallucination-Free Medical QA System using Advanced RAG
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#contact">Contact</a>
+        <a class="btn" href="https://github.com/rubina23" target="_blank" rel="noopener">GitHub ↗</a>
+        <button class="btn" id="copyBib" type="button">Copy BibTeX</button>
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2>Work Experience</h2>
+      <p class="sec-note">Teaching, lab operations, and applied AI engineering</p>
+      <div class="card">
+        <div class="card-top">
+          <span class="card-title">Lecturer — North East Nursing College</span>
+          <span class="meta">South Surma, Sylhet</span>
+        </div>
+        <p class="desc">
+          Delivering computing lectures and coordinating Computer & Language Lab (Room 401) inventory, hardware maintenance, and institutional announcements.
+        </p>
+      </div>
+      <div class="card">
+        <div class="card-top">
+          <span class="card-title">ICT Lecturer</span>
+          <span class="meta">6+ Years Experience</span>
+        </div>
+        <p class="desc">
+          Taught core ICT and programming fundamentals, mentored students, and structured hands-on lab evaluations.
+        </p>
+      </div>
+    </section>
+
+    <section id="research">
+      <h2>Research & Thesis</h2>
+      <p class="sec-note">Interactive breakdown of the RAG pipeline and citation guardrails</p>
+      <div class="card">
+        <div class="card-top">
+          <span class="card-title">Hallucination-Free Medical QA System using Advanced RAG</span>
+          <span class="meta">M.Sc. (Engg.) Thesis</span>
+        </div>
+        <div class="pipeline">
+          <button class="stage active" type="button" data-i="0">1. Ingestion</button>
+          <button class="stage" type="button" data-i="1">2. pgvector</button>
+          <button class="stage" type="button" data-i="2">3. Distance Gate</button>
+          <button class="stage" type="button" data-i="3">4. Verification</button>
+          <button class="stage" type="button" data-i="4">5. Query Logs</button>
+        </div>
+        <p class="desc" id="stageText">
+          Structures medical reference passages with source metadata for traceable retrieval.
+        </p>
+        <pre id="bibBox">@misc{begum2026medicalqa,
+  author = {Begum, Rubina},
+  title  = {Hallucination-Free Medical QA System using Advanced RAG},
+  year   = {2026},
+  note   = {M.Sc. (Engg.) Thesis in Computer Science and Engineering}
+}</pre>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <p class="sec-note">Core languages, frameworks, retrieval stack, and tooling</p>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">AI, ML & NLP</div>
+          <div class="pills">
+            <span class="pill">PyTorch</span><span class="pill">TensorFlow</span><span class="pill">Scikit-Learn</span>
+            <span class="pill">RAG Pipelines</span><span class="pill">LLM Evaluation</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Backend, Data & Vector DB</div>
+          <div class="pills">
+            <span class="pill">Python</span><span class="pill">FastAPI</span><span class="pill">SQL</span>
+            <span class="pill">pgvector</span><span class="pill">Pandas</span><span class="pill">NumPy</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Visualization & Web</div>
+          <div class="pills">
+            <span class="pill">Matplotlib</span><span class="pill">Seaborn</span>
+            <span class="pill">Git / GitHub</span><span class="pill">HTML / CSS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Projects & Repositories</h2>
+      <p class="sec-note">Filterable projects alongside live public GitHub repositories</p>
+      <div class="toolbar">
+        <input class="search" id="search" type="search" placeholder="Search projects..." />
+        <button class="chip active" data-tag="ALL" type="button">All</button>
+        <button class="chip" data-tag="RAG" type="button">RAG</button>
+        <button class="chip" data-tag="Healthcare AI" type="button">Healthcare AI</button>
+        <button class="chip" data-tag="Systems" type="button">Systems</button>
+      </div>
+      <div class="grid-2" id="projectsList"></div>
+      <div class="grid-2" id="repoList" style="margin-top:12px;"><p class="desc">Loading GitHub repositories...</p></div>
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+      <div class="card">
+        <div class="card-top">
+          <span class="card-title">M.Sc. (Engg.) in Computer Science and Engineering</span>
+          <span class="meta">Sylhet</span>
+        </div>
+        <p class="desc">Graduate coursework and thesis focused on grounded RAG and healthcare NLP.</p>
+      </div>
+      <div class="card">
+        <div class="card-top">
+          <span class="card-title">B.Sc. (Engg.) in Computer Science and Engineering</span>
+          <span class="meta">Sylhet</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="writing">
+      <h2>Writing</h2>
+      <p class="sec-note">Technical notes on RAG architectures, vector search, and career transitions</p>
+      <div class="card">
+        <div class="card-top">
+          <span class="card-title">Medium Technical Articles</span>
+          <span class="meta">AI/ML & RAG</span>
+        </div>
+        <p class="desc">Essays covering retrieval thresholds, pgvector query logging, and moving from academia to AI engineering.</p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <div class="card">
+        <p class="desc" style="margin:0;">
+          Portfolio: <strong>https://rubina23.github.io/</strong> • GitHub: <a href="https://github.com/rubina23" target="_blank" rel="noopener">github.com/rubina23</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">© <span id="yr"></span> Rubina Begum • Sylhet, Bangladesh</div>
+  </footer>
+
+  <script>
+    const STAGES = [
+      "Structures medical reference passages with source metadata for traceable retrieval.",
+      "Retrieves top-k candidate chunks from pgvector using cosine distance.",
+      "Abstains or flags low-confidence matches when distance exceeds threshold.",
+      "Verifies generated claims against retrieved citations before returning an answer.",
+      "Logs unanswered and low-confidence queries to detect missing knowledge-base rules."
+    ];
+    const PROJECTS = [
+      { title: "Hallucination-Free Medical QA", desc: "Citation-grounded clinical QA pipeline with pgvector and abstention guardrails.", tags: ["RAG", "Healthcare AI", "Systems"], url: "https://github.com/rubina23" },
+      { title: "FastAPI + pgvector Retrieval Service", desc: "Modular backend for semantic search, query logging, and evaluation.", tags: ["RAG", "Systems"], url: "https://github.com/rubina23" }
+    ];
+
+    document.getElementById("yr").textContent = new Date().getFullYear();
+
+    const root = document.documentElement;
+    root.setAttribute("data-theme", localStorage.getItem("theme") || "light");
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+      root.setAttribute("data-theme", next);
+      localStorage.setItem("theme", next);
+    });
+
+    const stageBtns = document.querySelectorAll(".stage");
+    stageBtns.forEach(b => b.addEventListener("click", () => {
+      stageBtns.forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      document.getElementById("stageText").textContent = STAGES[Number(b.dataset.i)];
+    }));
+
+    document.getElementById("copyBib").addEventListener("click", async (e) => {
+      await navigator.clipboard.writeText(document.getElementById("bibBox").textContent);
+      e.target.textContent = "Copied!";
+      setTimeout(() => (e.target.textContent = "Copy BibTeX"), 1400);
+    });
+
+    let activeTag = "ALL";
+    const projectsList = document.getElementById("projectsList");
+    const search = document.getElementById("search");
+    function drawProjects() {
+      const q = search.value.trim().toLowerCase();
+      const rows = PROJECTS.filter(p => (activeTag === "ALL" || p.tags.includes(activeTag)) && (!q || `${p.title} ${p.desc} ${p.tags.join(" ")}`.toLowerCase().includes(q)));
+      projectsList.innerHTML = rows.map(p => `
+        <div class="card">
+          <div class="card-top"><span class="card-title">${p.title}</span><a class="meta" href="${p.url}" target="_blank" rel="noopener">Repo ↗</a></div>
+          <p class="desc">${p.desc}</p>
+          <div class="pills">${p.tags.map(t => `<span class="pill">${t}</span>`).join("")}</div>
+        </div>
+      `).join("") || `<p class="desc">No matching projects.</p>`;
+    }
+    search.addEventListener("input", drawProjects);
+    document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => {
+      document.querySelectorAll(".chip").forEach(x => x.classList.remove("active"));
+      c.classList.add("active");
+      activeTag = c.dataset.tag;
+      drawProjects();
+    }));
+    drawProjects();
+
+    (async () => {
+      const box = document.getElementById("repoList");
+      try {
+        const res = await fetch("https://api.github.com/users/rubina23/repos?sort=updated&per_page=6");
+        if (!res.ok) throw 0;
+        const repos = (await res.json()).filter(r => !r.fork);
+        box.innerHTML = repos.map(r => `
+          <a class="repo-link" href="${r.html_url}" target="_blank" rel="noopener">
+            <span><strong>${r.name}</strong> <span class="meta">· ${r.language || "Code"}</span></span>
+            <span class="meta">★ ${r.stargazers_count}</span>
+          </a>
+        `).join("") || `<p class="desc">No public repositories found.</p>`;
+      } catch {
+        box.innerHTML = `<p class="desc">Could not load live GitHub repos right now.</p>`;
+      }
+    })();
+  </script>
+</body>
+</html>
+
+
+
+
+<!-- <!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rubina Begum — AI/ML & RAG Portfolio</title>
   <meta name="description" content="Rubina Begum — M.Sc. (Engg.) Candidate in CSE, Lecturer, and AI/ML researcher." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -328,7 +710,7 @@
     })();
   </script>
 </body>
-</html>
+</html> -->
 
 
 
