@@ -1,4 +1,143 @@
-<!DOCTYPE html>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">Rubina Begum</a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#about">About</a>
+          <a href="#experience">Experience</a>
+          <a href="#research">Research</a>
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button class="theme-toggle" id="themeBtn" type="button" aria-label="Toggle dark or light theme">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <h1>Hi, I'm Rubina Begum</h1>
+        <p class="subtitle">
+          <strong>AI/ML Engineer</strong> & <strong>Researcher</strong> focused on <strong>LLMs</strong>, <strong>NLP</strong>, and <strong>RAG Systems</strong> | Building reliable, citation-grounded AI with <strong>Python</strong>, <strong>FastAPI</strong>, and <strong>pgvector</strong> alongside <strong>6+ years</strong> of teaching in ICT.
+        </p>
+        <div class="interests">
+          <span class="tag">Artificial Intelligence</span>
+          <span class="tag">ML</span>
+          <span class="tag">NLP</span>
+          <span class="tag">LLMs & RAG Systems</span>
+          <span class="tag">Healthcare AI</span>
+        </div>
+        <div class="hero-links">
+          <a class="btn" href="cv.pdf" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-file-arrow-down"></i> Download CV</a>
+          <a class="icon-link" href="https://github.com/rubina23" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+          <a class="icon-link" href="https://www.linkedin.com/in/rubina-begum-959290178" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a class="icon-link" href="https://medium.com/@rubinacse14" target="_blank" rel="noopener noreferrer" aria-label="Medium"><i class="fa-brands fa-medium"></i></a>
+          <a class="icon-link" href="https://www.kaggle.com/rubina25" target="_blank" rel="noopener noreferrer" aria-label="Kaggle"><i class="fa-brands fa-kaggle"></i></a>
+          <a class="icon-link" href="mailto:rubinarubi10@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+        </div>
+      </div>
+      <div class="avatar-wrap" aria-label="Rubina Begum profile photo">
+        <img src="rubina.jpg" alt="Rubina Begum" onload="this.nextElementSibling?.remove()" onerror="this.remove()" />
+        <span>RB</span>
+      </div>
+    </section>
+
+    <!-- 1. About -->
+    <section id="about">
+      <h2>About Me</h2>
+      <div class="card">
+        <p>
+          I am a Computer Science and Engineering graduate with over <strong>6 years of experience as an ICT Lecturer</strong>, currently serving as a Lecturer at <strong>North East Nursing College, Sylhet, Bangladesh</strong> while pursuing my M.Sc. (Engg.) in Computer Science and Engineering. My work focuses on building reliable, verifiable, and grounded Large Language Model (LLM) systems—specifically applying <strong>Advanced Retrieval-Augmented Generation (RAG)</strong> to high-stakes healthcare and clinical question answering.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. Experience -->
+    <section id="experience">
+      <h2>Experience & Education</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Experience</h3>
+          <ul>
+            <li><strong>Lecturer</strong> — North East Nursing College, South Surma, Sylhet</li>
+            <li><strong>ICT Lecturer</strong> — 6+ Years of Teaching Experience</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Education</h3>
+          <ul>
+            <li><strong>M.Sc. (Engg.) in CSE</strong> — Ongoing, Sylhet, Bangladesh</li>
+            <li><strong>B.Sc. (Engg.) in CSE</strong> — Completed, Sylhet, Bangladesh</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Research -->
+    <section id="research">
+      <h2>Research & Thesis</h2>
+      <div class="card">
+        <h3>Hallucination-Free Medical QA System using Advanced RAG</h3>
+        <p class="meta">M.Sc. (Engg.) Thesis (Ongoing) • Focus: Clinical NLP, Retrieval Grounding & Evaluation</p>
+        <ul>
+          <li>Designing retrieval, chunking, and re-ranking pipelines to anchor medical QA responses strictly in trusted clinical literature.</li>
+          <li>Investigating evaluation frameworks to measure hallucination rates, citation provenance, and factual consistency beyond surface-level fluency.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4. Projects -->
+    <section id="projects">
+      <h2>Selected Projects</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>FastAPI + pgvector RAG Pipeline</h3>
+          <p class="meta">Python • FastAPI • PostgreSQL (pgvector) • LLMs</p>
+          <p>End-to-end semantic search and document Q&A backend utilizing cosine distance thresholds, structured query logging, and knowledge-base gap detection.</p>
+          <p style="margin-top:8px;"><a href="https://github.com/rubina23" target="_blank" rel="noopener noreferrer">View on GitHub →</a></p>
+        </div>
+        <div class="card">
+          <h3>Healthcare AI & Technical Writing</h3>
+          <p class="meta">Medium • Vector Databases • RAG Architectures</p>
+          <p>Published technical articles exploring vector databases, RAG failure modes, LLM workflows, and transitioning from academic teaching into AI engineering.</p>
+          <p style="margin-top:8px;"><a href="https://medium.com/@rubinacse14" target="_blank" rel="noopener noreferrer">Read Articles →</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Skills -->
+    <section id="skills">
+      <h2>Technical Skills</h2>
+      <div class="card">
+        <ul>
+          <li><strong>AI / ML & NLP:</strong> PyTorch, TensorFlow, Scikit-Learn, LLMs, RAG Systems, Embeddings & Vector Search</li>
+          <li><strong>Backend & Data:</strong> Python, FastAPI, PostgreSQL (pgvector), SQL, Pandas, NumPy, Matplotlib, Seaborn</li>
+          <li><strong>Tools & Web:</strong> Git, GitHub, HTML, CSS</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 6. Contact -->
+    <section id="contact">
+      <h2>Let's Connect</h2>
+      <div class="card">
+        <p>Open to <strong>Healthcare AI collaborations</strong>, research discussions, and AI/ML engineering opportunities.</p>
+        <p style="margin-top:8px;">
+          <i class="fa-solid fa-envelope"></i> <a href="mailto:rubinarubi10@gmail.com">rubinarubi10@gmail.com</a>  | 
+          <i class="fa-solid fa-location-dot"></i> Sylhet, Bangladesh
+        </p>
+      </div>
+    </section>
+  </main>
+
+
+
+
+
+<!-- <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
@@ -330,9 +469,9 @@
   </main>
 
   <footer>
-    <div class="container">
-      © <span id="year"></span> Rubina Begum • Built with HTML & CSS on GitHub Pages
-    </div>
+    <!-- <div class="container">
+      © <span id="year"></span> Rubina Begum 
+    </div> -->
   </footer>
 
   <script>
@@ -353,4 +492,4 @@
   </script>
 
 </body>
-</html>
+</html> -->
