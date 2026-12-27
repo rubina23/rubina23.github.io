@@ -161,6 +161,7 @@
         <a href="#projects">Projects</a>
         <a href="#skills">Skills</a>
         <a href="#contact">Contact</a>
+        <button class="theme-toggle" id="themeBtn" type="button" aria-label="Toggle theme">🌙</button>
       </nav>
     </div>
   </header>
@@ -170,7 +171,7 @@
     <section class="hero">
       <div>
         <h1>Hi, I'm Rubina Begum</h1>
-        <p class="subtitle">AI/ML Engineer & Researcher focused on LLMs, NLP, and RAG Systems | Building reliable, citation-grounded AI with Python, FastAPI, and pgvector alongside 6+ years of teaching in ICT</p>
+        <p class="subtitle">AI/ML Engineer & Researcher focused on LLMs, NLP, and RAG Systems | Building reliable, citation-grounded AI with Python, FastAPI, and pgvector alongside 7+ years of teaching in ICT.</p>
         <div class="interests">
           <span class="tag">Artificial Intelligence</span>
           <span class="tag">ML</span>
@@ -284,6 +285,21 @@
       © 2026 Rubina Begum • Built with HTML & CSS on GitHub Pages
     </div>
   </footer>
+  
+  <script>
+  const themeBtn = document.getElementById("themeBtn");
+  const root = document.documentElement;
+  const saved = localStorage.getItem("theme") || "light";
+  root.setAttribute("data-theme", saved);
+  themeBtn.textContent = saved === "dark" ? "☀️" : "🌙";
 
+  themeBtn.addEventListener("click", () => {
+    const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+    root.setAttribute("data-theme", next);
+    localStorage.setItem("theme", next);
+    themeBtn.textContent = next === "dark" ? "☀️" : "🌙";
+  });
+</script> 
+  
 </body>
 </html>
