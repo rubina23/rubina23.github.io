@@ -55,6 +55,578 @@
       top: 0;
       z-index: 10;
     }
+    .nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; }
+    .brand { font-weight: 700; font-size: 1.05rem; color: var(--text); white-space: nowrap; }
+    .nav-right { display: flex; align-items: center; gap: 18px; }
+    .nav-links { display: flex; gap: 16px; font-size: 0.92rem; font-weight: 500; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--accent); text-decoration: none; }
+    .theme-toggle {
+      width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 0.95rem; flex-shrink: 0;
+    }
+    .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Hero */
+    .hero { padding: 56px 0 36px; display: grid; grid-template-columns: 1fr 180px; gap: 28px; align-items: center; }
+    .hero h1 { font-size: 2.2rem; line-height: 1.2; margin-bottom: 10px; }
+    .subtitle { font-size: 1.03rem; color: var(--muted); margin-bottom: 16px; font-weight: 500; }
+    .subtitle strong { color: var(--text); font-weight: 600; }
+    .interests { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .tag { background: var(--accent-soft); color: var(--accent); font-size: 0.82rem; font-weight: 600; padding: 4px 11px; border-radius: 999px; }
+    .hero-links { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: var(--btn-text);
+      padding: 9px 16px; border-radius: 8px; font-weight: 600; font-size: 0.9rem;
+    }
+    .btn:hover { opacity: 0.92; text-decoration: none; }
+    .icon-link {
+      width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); display: inline-flex; align-items: center; justify-content: center; font-size: 0.95rem;
+    }
+    .icon-link:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .avatar-wrap {
+      width: 170px; height: 170px; border-radius: 50%; border: 4px solid var(--avatar-border);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12); background: var(--accent-soft); color: var(--accent);
+      display: grid; place-items: center; overflow: hidden; font-weight: 700; font-size: 2.2rem;
+    }
+    .avatar-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* Sections */
+    section { padding: 30px 0; scroll-margin-top: 76px; }
+    h2 { font-size: 1.35rem; margin-bottom: 16px; padding-bottom: 6px; border-bottom: 2px solid var(--border); }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px 22px; }
+    .card p { color: var(--muted); font-size: 0.96rem; margin-bottom: 10px; }
+    .card p:last-child { margin-bottom: 0; }
+    .card strong { color: var(--text); font-weight: 600; }
+
+    /* Collapsible Section Dropdown (<details>) */
+    details.sec-dropdown > summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.35rem;
+      font-weight: 700;
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+      border-bottom: 2px solid var(--border);
+      user-select: none;
+    }
+    details.sec-dropdown > summary::-webkit-details-marker { display: none; }
+    details.sec-dropdown > summary::after {
+      content: "\f078";
+      font-family: "Font Awesome 6 Free";
+      font-weight: 900;
+      font-size: 0.95rem;
+      color: var(--muted);
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+    details.sec-dropdown[open] > summary::after { transform: rotate(180deg); color: var(--accent); }
+    details.sec-dropdown > summary:hover { color: var(--accent); }
+
+    /* Experience Split Cards */
+    .exp-list { display: flex; flex-direction: column; gap: 16px; }
+    .exp-card-split {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      display: grid; grid-template-columns: 230px 1fr; overflow: hidden; transition: border-color 0.2s ease;
+    }
+    .exp-card-split:hover { border-color: var(--accent); }
+    .exp-left {
+      padding: 24px 20px; border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 10px; background: rgba(15, 118, 110, 0.02);
+    }
+    .logo-box {
+      width: 56px; height: 56px; border-radius: 12px; background: var(--card);
+      border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center;
+      overflow: hidden; color: var(--accent); font-size: 1.25rem; font-weight: 700; flex-shrink: 0;
+    }
+    .logo-box img { width: 100%; height: 100%; object-fit: contain; padding: 6px; display: block; }
+    .exp-company { font-size: 1rem; font-weight: 700; color: var(--text); line-height: 1.3; }
+    .exp-left-divider { height: 1px; background: var(--border); margin: 4px 0; }
+    .exp-meta-line { font-size: 0.82rem; color: var(--muted); display: flex; align-items: center; gap: 7px; line-height: 1.4; }
+    .exp-right { padding: 24px 26px; display: flex; flex-direction: column; gap: 12px; }
+    .exp-right-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; }
+    .exp-right-head h3 { font-size: 1.15rem; font-weight: 700; color: var(--text); margin: 0; }
+    .exp-date-right { font-size: 0.84rem; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .exp-pill {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; font-weight: 500;
+      color: var(--muted); background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 4px 10px; width: fit-content;
+    }
+    .exp-right ul { padding-left: 18px; color: var(--muted); font-size: 0.94rem; }
+    .exp-right li { margin-bottom: 7px; }
+    .exp-right li strong { color: var(--text); font-weight: 600; }
+
+    /* Research */
+    .pub-list { display: flex; flex-direction: column; gap: 14px; }
+    .pub-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; gap: 20px;
+    }
+    .pub-card:hover { border-color: var(--accent); }
+    .pub-title { font-size: 1.05rem; font-weight: 700; color: var(--text); margin-bottom: 5px; }
+    .pub-venue { font-size: 0.9rem; color: var(--muted); }
+    .pub-actions { display: flex; flex-wrap: wrap; gap: 8px; flex-shrink: 0; }
+    .pub-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.78rem; font-weight: 600;
+      color: var(--muted); background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 7px 12px; white-space: nowrap;
+    }
+    a.pub-badge { color: var(--accent); }
+    a.pub-badge:hover { border-color: var(--accent); background: var(--accent-soft); text-decoration: none; }
+
+    /* Projects */
+    .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .project-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px;
+      display: flex; flex-direction: column; gap: 12px; transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .project-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .project-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .project-icon {
+      width: 34px; height: 34px; border-radius: 8px; background: var(--accent-soft); color: var(--accent);
+      border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center;
+    }
+    .project-cat { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+    .project-card h3 { font-size: 1.08rem; font-weight: 700; }
+    .project-desc { font-size: 0.92rem; color: var(--muted); }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; padding-top: 4px; }
+    .project-tag { font-size: 0.78rem; color: var(--muted); background: var(--bg); border: 1px solid var(--border); padding: 4px 9px; border-radius: 6px; }
+    .project-links { display: flex; gap: 16px; font-size: 0.88rem; font-weight: 600; }
+    .additional-wrap { margin-top: 22px; }
+    .additional-heading { font-size: 0.95rem; font-weight: 700; margin-bottom: 12px; }
+    .additional-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .mini-project { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
+    .mini-project:hover { border-color: var(--accent); }
+    .mini-project-title { font-size: 0.96rem; font-weight: 700; }
+    .mini-project-desc { font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
+    .mini-project a { font-size: 0.82rem; font-weight: 600; margin-top: auto; }
+
+    /* Skills */
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .skill-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+    .skill-card:hover { border-color: var(--accent); }
+    .skill-card h3 { font-size: 0.98rem; font-weight: 600; margin-bottom: 14px; }
+    .skill-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { font-size: 0.82rem; color: var(--muted); background: var(--bg); border: 1px solid var(--border); padding: 5px 10px; border-radius: 7px; }
+
+    /* Education (Logo + Degree Card Style) */
+    .edu-list { display: flex; flex-direction: column; gap: 14px; }
+    .edu-row {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 20px 24px; display: flex; align-items: flex-start; gap: 20px; transition: border-color 0.2s ease;
+    }
+    .edu-row:hover { border-color: var(--accent); }
+    .edu-badge {
+      display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--muted); background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 2px 8px; margin-bottom: 6px;
+    }
+    .edu-row h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 2px; }
+    .edu-degree { font-size: 0.96rem; color: var(--muted); margin-bottom: 10px; }
+    .edu-meta { display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.85rem; color: var(--muted); }
+
+    /* Contact */
+    .contact-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 24px 28px; display: flex; justify-content: space-between; align-items: center; gap: 28px;
+    }
+    .contact-sub { color: var(--muted); font-size: 0.96rem; }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 12px; flex-shrink: 0; }
+    .cta-primary { background: var(--accent); color: var(--btn-text); padding: 11px 18px; border-radius: 10px; font-weight: 600; font-size: 0.92rem; }
+    .cta-secondary { background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 11px 16px; border-radius: 10px; font-weight: 600; font-size: 0.92rem; }
+    .cta-primary:hover, .cta-secondary:hover { text-decoration: none; border-color: var(--accent); }
+
+    footer { text-align: center; color: var(--muted); font-size: 0.86rem; padding: 32px 0 42px; border-top: 1px solid var(--border); margin-top: 24px; }
+
+    @media (max-width: 900px) { .skills-grid, .additional-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 820px) {
+      .exp-card-split { grid-template-columns: 1fr; }
+      .exp-left { border-right: none; border-bottom: 1px solid var(--border); }
+      .contact-card { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; }
+      .avatar-wrap { width: 132px; height: 132px; order: -1; }
+      .projects-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) { .skills-grid, .additional-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">Rubina Begum</a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#about">About</a>
+          <a href="#experience">Experience</a>
+          <a href="#research">Research</a>
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#education">Education</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button class="theme-toggle" id="themeBtn" type="button" aria-label="Toggle dark or light theme">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <h1>Hi, I'm Rubina Begum</h1>
+        <p class="subtitle">
+          <strong>AI/ML Engineer</strong> & <strong>Researcher</strong> focused on <strong>LLMs</strong>, <strong>NLP</strong>, and <strong>RAG Systems</strong> | Building reliable, citation-grounded AI with <strong>Python</strong>, <strong>FastAPI</strong>, and <strong>pgvector</strong> alongside <strong>6+ years</strong> of teaching in ICT.
+        </p>
+        <div class="interests">
+          <span class="tag">Artificial Intelligence</span>
+          <span class="tag">ML</span>
+          <span class="tag">NLP</span>
+          <span class="tag">LLMs & RAG Systems</span>
+          <span class="tag">Healthcare AI</span>
+        </div>
+        <div class="hero-links">
+          <a class="btn" href="https://drive.google.com/file/d/1_igO-94SdPUPbcbcfaaNxa_c_cADzv5i/view?usp=sharing" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-file-lines"></i> View CV</a>
+          <a class="icon-link" href="https://github.com/rubina23" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+          <a class="icon-link" href="https://www.linkedin.com/in/rubina-begum-959290178" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a class="icon-link" href="https://medium.com/@rubinacse14" target="_blank" rel="noopener noreferrer" aria-label="Medium"><i class="fa-brands fa-medium"></i></a>
+          <a class="icon-link" href="https://www.kaggle.com/rubina25" target="_blank" rel="noopener noreferrer" aria-label="Kaggle"><i class="fa-brands fa-kaggle"></i></a>
+          <a class="icon-link" href="mailto:rubinarubi10@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+        </div>
+      </div>
+      <div class="avatar-wrap" aria-label="Rubina Begum profile photo">
+        <img src="assets/avatar/rubina.jpg" alt="Rubina Begum" onload="this.nextElementSibling?.remove()" onerror="this.remove()" />
+        <span>RB</span>
+      </div>
+    </section>
+
+    <!-- 1. About -->
+    <section id="about">
+      <h2>About Me</h2>
+      <div class="card">
+        <p>I am a Computer Science and Engineering graduate and <strong>AI/ML Engineer</strong> specializing in <strong>Machine Learning, Deep Learning, NLP, LLMs, and RAG systems</strong>.</p>
+        <p>My work includes building <strong>AI agents</strong>, <strong>document intelligence workflows</strong>, and <strong>containerized REST APIs</strong> using <strong>Python, FastAPI, PostgreSQL (pgvector), PyTorch</strong>, and modern LLM frameworks.</p>
+        <p>I also bring experience in <strong>teaching computer science and healthcare IT</strong>, <strong>research contribution</strong>, and <strong>remote collaboration</strong>.</p>
+      </div>
+    </section>
+
+    <!-- 2. Experience -->
+    <section id="experience">
+      <h2>Experience</h2>
+      <div class="exp-list">
+        <article class="exp-card-split">
+          <div class="exp-left">
+            <div class="logo-box">
+              <img src="assets/experience/ai-engineer.png" alt="AI Engineer logo" onload="this.nextElementSibling?.remove()" onerror="this.remove()" />
+              <i class="fa-solid fa-laptop-code"></i>
+            </div>
+            <div class="exp-company">Self-Employed</div>
+            <div class="exp-left-divider"></div>
+            <div class="exp-meta-line"><i class="fa-regular fa-calendar"></i> Apr 2023 – Present</div>
+            <div class="exp-meta-line"><i class="fa-solid fa-location-dot"></i> Remote, Bangladesh</div>
+          </div>
+          <div class="exp-right">
+            <div class="exp-right-head">
+              <h3>Independent AI/ML Engineer</h3>
+              <span class="exp-date-right"><i class="fa-regular fa-calendar"></i> Apr 2023 – Present</span>
+            </div>
+            <div class="exp-pill"><i class="fa-solid fa-layer-group"></i> Focus: AI Agents, RAG Pipelines & FastAPI Backends</div>
+            <ul>
+              <li>Design and build end-to-end <strong>AI agents, RAG pipelines</strong>, and workflow automation tools using Python, FastAPI, and modern LLM frameworks.</li>
+              <li>Develop backend services and REST APIs integrating <strong>PostgreSQL, pgvector, FAISS, LangChain, Gemini, and Groq APIs</strong>.</li>
+              <li>Optimize retrieval latency and implement deterministic validation guardrails for production reliability.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="exp-card-split">
+          <div class="exp-left">
+            <div class="logo-box">
+              <img src="assets/experience/aiml-bd.png" alt="AIML Professional Community Bangladesh logo" onload="this.nextElementSibling?.remove()" onerror="this.remove()" />
+              <i class="fa-solid fa-flask"></i>
+            </div>
+            <div class="exp-company">AIML Professional Community Bangladesh</div>
+            <div class="exp-left-divider"></div>
+            <div class="exp-meta-line"><i class="fa-regular fa-calendar"></i> Aug 2025 – Oct 2026</div>
+            <div class="exp-meta-line"><i class="fa-solid fa-location-dot"></i> Remote</div>
+          </div>
+          <div class="exp-right">
+            <div class="exp-right-head">
+              <h3>Research Contributor</h3>
+              <span class="exp-date-right"><i class="fa-regular fa-calendar"></i> Aug 2025 – Oct 2026</span>
+            </div>
+            <div class="exp-pill"><i class="fa-solid fa-microchip"></i> Track: LLM Compression & Edge Deployment</div>
+            <ul>
+              <li>Investigated <strong>LLM optimization, model compression, quantization</strong>, and lightweight edge deployment.</li>
+              <li>Analyzed latency-accuracy trade-offs and privacy-preserving AI workflows for clinical and operational applications.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="exp-card-split">
+          <div class="exp-left">
+            <div class="logo-box">
+              <img src="assets/experience/nenc.png" alt="North East Nursing College logo" onload="this.nextElementSibling?.remove()" onerror="this.remove()" />
+              <i class="fa-solid fa-hospital"></i>
+            </div>
+            <div class="exp-company">North East Nursing College</div>
+            <div class="exp-left-divider"></div>
+            <div class="exp-meta-line"><i class="fa-regular fa-calendar"></i> Nov 2019 – Present</div>
+            <div class="exp-meta-line"><i class="fa-solid fa-location-dot"></i> Sylhet, Bangladesh</div>
+          </div>
+          <div class="exp-right">
+            <div class="exp-right-head">
+              <h3>Lecturer — Computer Science, Nursing Informatics & ICT</h3>
+              <span class="exp-date-right"><i class="fa-regular fa-calendar"></i> Nov 2019 – Present</span>
+            </div>
+            <div class="exp-pill"><i class="fa-solid fa-chalkboard-user"></i> Dept: Computer Science & Healthcare IT</div>
+            <ul>
+              <li>Teach Computer Science, Information Technology, database concepts, and <strong>healthcare information systems</strong>.</li>
+              <li>Guide technical workflows involving <strong>Electronic Health Records</strong>, structured data management, and practical computing labs.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. Research -->
+    <section id="research">
+      <h2>Research & Publications</h2>
+      <div class="pub-list">
+        <article class="pub-card">
+          <div>
+            <div class="pub-title">Vector Space Model-based Topic Retrieval from Bengali Documents</div>
+            <div class="pub-venue">ICISET 2018 · IEEE</div>
+          </div>
+          <div class="pub-actions">
+            <a class="pub-badge" href="https://ieeexplore.ieee.org/document/8745587" target="_blank" rel="noopener noreferrer">DOI ↗</a>
+            <a class="pub-badge" href="https://drive.google.com/file/d/1a1B6YCabhjVuTwSFhqJrlKmwocaUDPRj/view?usp=sharing" target="_blank" rel="noopener noreferrer">PDF ↗</a>
+          </div>
+        </article>
+        <article class="pub-card">
+          <div>
+            <div class="pub-title">Retrieval of Topic from Bengali Documents using Similarity Based Model</div>
+            <div class="pub-venue">ICERIE 2019</div>
+          </div>
+          <div class="pub-actions">
+            <a class="pub-badge" href="https://drive.google.com/file/d/1C3385bOhnAmYuzyokuxiX_Pp-CtvhJRr/view?usp=sharing" target="_blank" rel="noopener noreferrer">PDF ↗</a>
+          </div>
+        </article>
+        <article class="pub-card">
+          <div>
+            <div class="pub-title">On-Device Large Language Models (LLMs): Model Compression and Clinical Edge Deployment</div>
+            <div class="pub-venue">Review paper in progress · AIML Professional Community Bangladesh</div>
+          </div>
+          <div class="pub-actions"><span class="pub-badge">In progress</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. Projects -->
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="projects-grid">
+        <article class="project-card">
+          <div class="project-top">
+            <span class="project-icon"><i class="fa-solid fa-stethoscope"></i></span>
+            <span class="project-cat">AI Agent · RAG</span>
+          </div>
+          <h3>MedDesk AI</h3>
+          <p class="project-desc">Intelligent clinical front-desk and workflow agent with MCP tools and operational guardrails.</p>
+          <div class="project-tags">
+            <span class="project-tag">Python</span><span class="project-tag">FastAPI</span><span class="project-tag">PostgreSQL</span><span class="project-tag">pgvector</span><span class="project-tag">Gemini</span><span class="project-tag">Groq</span><span class="project-tag">MCP</span>
+          </div>
+          <div class="project-links"><a href="https://github.com/rubina23" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="#contact">Live demo ↗</a></div>
+        </article>
+        <article class="project-card">
+          <div class="project-top">
+            <span class="project-icon"><i class="fa-solid fa-file-lines"></i></span>
+            <span class="project-cat">Document AI · RAG</span>
+          </div>
+          <h3>DocuMind AI</h3>
+          <p class="project-desc">Automated document QA and retrieval system for unstructured PDFs using semantic chunking and vector search.</p>
+          <div class="project-tags">
+            <span class="project-tag">Python</span><span class="project-tag">LangChain</span><span class="project-tag">FAISS</span><span class="project-tag">Streamlit</span>
+          </div>
+          <div class="project-links"><a href="https://github.com/rubina23" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="#contact">Live demo ↗</a></div>
+        </article>
+      </div>
+      <div class="additional-wrap">
+        <div class="additional-heading">Additional Projects</div>
+        <div class="additional-grid">
+          <div class="mini-project">
+            <div class="mini-project-title">Expense Tracker API</div>
+            <div class="mini-project-desc">JWT-authenticated FastAPI REST API with PostgreSQL and Pytest.</div>
+            <a href="https://github.com/rubina23" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+          <div class="mini-project">
+            <div class="mini-project-title">TalentSync ATS</div>
+            <div class="mini-project-desc">LLM-assisted resume evaluation and candidate matching workflow.</div>
+            <a href="https://github.com/rubina23" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+          <div class="mini-project">
+            <div class="mini-project-title">PulseAI & FinCast</div>
+            <div class="mini-project-desc">NLP sentiment analysis and LSTM stock forecasting pipelines.</div>
+            <a href="https://github.com/rubina23?tab=repositories" target="_blank" rel="noopener noreferrer">View all repositories ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Skills (Dropdown) -->
+    <section id="skills">
+      <details class="sec-dropdown" open>
+        <summary>Technical Skills</summary>
+        <div class="skills-grid">
+          <div class="skill-card">
+            <h3>Programming & Backend</h3>
+            <div class="skill-chips"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">FastAPI</span><span class="chip">Streamlit</span><span class="chip">SQLAlchemy</span><span class="chip">Pydantic</span></div>
+          </div>
+          <div class="skill-card">
+            <h3>Machine Learning & Data</h3>
+            <div class="skill-chips"><span class="chip">PyTorch</span><span class="chip">TensorFlow</span><span class="chip">Scikit-learn</span><span class="chip">NumPy</span><span class="chip">Pandas</span><span class="chip">NLP</span></div>
+          </div>
+          <div class="skill-card">
+            <h3>AI, LLMs & Vector DBs</h3>
+            <div class="skill-chips"><span class="chip">LLMs</span><span class="chip">RAG</span><span class="chip">pgvector</span><span class="chip">FAISS</span><span class="chip">LangChain</span><span class="chip">Docker</span></div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- 6. Education (Dropdown + Logos) -->
+    <section id="education">
+      <details class="sec-dropdown" open>
+        <summary>Education</summary>
+        <div class="edu-list">
+          <article class="edu-row">
+            <div class="logo-box">
+              <img src="assets/education/sust.png" alt="SUST logo" onload="this.nextElementSibling?.remove()" onerror="this.remove()" />
+              <span>SUST</span>
+            </div>
+            <div>
+              <div class="edu-badge">M.SC.</div>
+              <h3>Shahjalal University of Science and Technology (SUST)</h3>
+              <div class="edu-degree">M.Sc. in Computer Science and Engineering</div>
+              <div class="edu-meta"><span><i class="fa-regular fa-calendar"></i> Currently Pursuing</span><span><i class="fa-solid fa-location-dot"></i> Sylhet, Bangladesh</span></div>
+            </div>
+          </article>
+          <article class="edu-row">
+            <div class="logo-box">
+              <img src="assets/education/neub.png" alt="North East University Bangladesh logo" onload="this.nextElementSibling?.remove()" onerror="this.remove()" />
+              <span>NEUB</span>
+            </div>
+            <div>
+              <div class="edu-badge">BSC</div>
+              <h3>North East University Bangladesh</h3>
+              <div class="edu-degree">B.Sc. in Computer Science and Engineering · CGPA: 3.64 / 4.00</div>
+              <div class="edu-meta"><span><i class="fa-regular fa-calendar"></i> 2018</span><span><i class="fa-solid fa-location-dot"></i> Sylhet, Bangladesh</span></div>
+            </div>
+          </article>
+        </div>
+      </details>
+    </section>
+
+    <!-- 7. Contact (Dropdown option) -->
+    <section id="contact">
+      <details class="sec-dropdown" open>
+        <summary>Contact</summary>
+        <div class="contact-card">
+          <div>
+            <p class="contact-sub">I'm interested in AI/ML, healthcare AI, backend engineering, and remote collaboration opportunities.</p>
+          </div>
+          <div class="contact-actions">
+            <a class="cta-primary" href="mailto:rubinarubi10@gmail.com">Email me ↗</a>
+            <a class="cta-secondary" href="https://www.linkedin.com/in/rubina-begum-959290178" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a class="cta-secondary" href="https://github.com/rubina23" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© <span id="year"></span> Rubina Begum · Built with HTML & CSS on GitHub Pages</div>
+  </footer>
+
+  <script>
+    const themeBtn = document.getElementById("themeBtn");
+    const root = document.documentElement;
+    const saved = localStorage.getItem("theme") || "light";
+    root.setAttribute("data-theme", saved);
+    themeBtn.textContent = saved === "dark" ? "☀️" : "🌙";
+    themeBtn.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+      root.setAttribute("data-theme", next);
+      localStorage.setItem("theme", next);
+      themeBtn.textContent = next === "dark" ? "☀️" : "🌙";
+    });
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
+
+
+
+<!-- <!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rubina Begum — AI/ML & RAG Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --border: #e2e8f0;
+      --header-bg: rgba(255, 255, 255, 0.92);
+      --avatar-border: #ffffff;
+      --btn-text: #ffffff;
+    }
+    [data-theme="dark"] {
+      --bg: #0b111a;
+      --card: #121a26;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #2dd4bf;
+      --accent-soft: rgba(45, 212, 191, 0.14);
+      --border: #1e293b;
+      --header-bg: rgba(11, 17, 26, 0.92);
+      --avatar-border: #1e293b;
+      --btn-text: #041816;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    /* Nav */
+    header {
+      background: var(--header-bg);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
     .nav {
       display: flex;
       justify-content: space-between;
@@ -1005,4 +1577,4 @@
   </script>
 
 </body>
-</html>
+</html> -->
