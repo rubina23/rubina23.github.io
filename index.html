@@ -11,6 +11,389 @@
   <style>
     :root {
       --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0f766e;
+      --accent-soft: rgba(15, 118, 110, 0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #0b0f17;
+      --surface: #111827;
+      --surface-2: #172033;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #1e293b;
+      --accent: #2dd4bf;
+      --accent-soft: rgba(45, 212, 191, 0.12);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+
+    /* Top Nav */
+    header {
+      position: sticky; top: 0; z-index: 30;
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; min-height: 58px; flex-wrap: wrap;
+    }
+    .brand { font-weight: 700; text-decoration: none; font-size: 0.98rem; }
+    .nav-links { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+    .nav-links a { text-decoration: none; font-size: 0.82rem; color: var(--muted); font-weight: 500; }
+    .nav-links a:hover { color: var(--accent); }
+    .toggle {
+      padding: 6px 11px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    }
+
+    /* Hero (left text + right circular photo) */
+    .hero {
+      padding: 52px 0 38px;
+      display: grid; grid-template-columns: 1.45fr 0.55fr; gap: 32px; align-items: center;
+    }
+    .hero h1 { font-size: clamp(2rem, 4vw, 2.85rem); margin: 0 0 10px; letter-spacing: -0.03em; line-height: 1.12; }
+    .hero p { margin: 0 0 10px; color: var(--muted); font-size: 0.98rem; }
+    .hero .focus { color: var(--text); font-weight: 500; font-size: 0.92rem; }
+    .icon-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+    .chip-link {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px;
+      border-radius: 7px; border: 1px solid var(--border); background: var(--surface-2);
+      text-decoration: none; font-size: 0.82rem; font-weight: 600; cursor: pointer; color: var(--text);
+    }
+    .chip-link:hover { border-color: var(--accent); color: var(--accent); }
+    .avatar-ring {
+      width: 156px; height: 156px; border-radius: 50%; margin: 0 auto;
+      border: 1px solid var(--border); padding: 4px; background: var(--surface-2);
+      display: grid; place-items: center; overflow: hidden; position: relative;
+    }
+    .avatar-ring img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+    .avatar-fallback { font-weight: 700; font-size: 2rem; color: var(--accent); }
+
+    section { padding: 34px 0; border-top: 1px solid var(--border); }
+    h2 { font-size: 1.35rem; margin: 0 0 16px; letter-spacing: -0.02em; }
+
+    /* Experience rows with left logo box */
+    .exp-card {
+      display: grid; grid-template-columns: 56px 1fr; gap: 16px; align-items: start;
+      padding: 16px 0; border-bottom: 1px solid var(--border);
+    }
+    .exp-card:last-child { border-bottom: none; padding-bottom: 0; }
+    .logo-box {
+      width: 52px; height: 52px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface-2); display: grid; place-items: center;
+      font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 0.82rem; color: var(--accent);
+    }
+    .row-top { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .role-title { font-weight: 700; font-size: 0.98rem; }
+    .meta { font-size: 0.82rem; color: var(--muted); }
+    .card-body { margin: 6px 0 0; color: var(--muted); font-size: 0.91rem; }
+
+    /* Feature + 3-col cards */
+    .box {
+      border: 1px solid var(--border); border-radius: 10px; background: var(--surface); padding: 16px 18px;
+    }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .tag {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.74rem;
+      padding: 3px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface-2); color: var(--muted);
+    }
+
+    /* RAG stage switcher */
+    .stages { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 8px; }
+    .stage-btn {
+      padding: 6px 10px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    }
+    .stage-btn.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+    pre {
+      margin: 10px 0 0; padding: 12px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); font-family: 'JetBrains Mono', monospace; font-size: 0.77rem; overflow-x: auto;
+    }
+
+    .toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .search {
+      flex: 1; min-width: 200px; padding: 8px 12px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    }
+    .filter {
+      padding: 6px 11px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted); font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    }
+    .filter.active { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+
+    footer { border-top: 1px solid var(--border); padding: 26px 0 42px; color: var(--muted); font-size: 0.88rem; }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; text-align: center; }
+      .icon-row { justify-content: center; }
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top">Rubina Begum</a>
+      <nav class="nav-links">
+        <a href="#experience">Experience</a>
+        <a href="#highlights">Highlights</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#writing">Writing</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="toggle" id="themeBtn" type="button">Dark / Light</button>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero" style="border-top:none;">
+      <div>
+        <h1>Hi, I'm Rubina Begum</h1>
+        <p>M.Sc. (Engg.) Candidate in CSE & Lecturer (6+ years ICT teaching experience) working on RAG systems and Healthcare AI</p>
+        <p class="focus">Hallucination-Free Medical QA System using Advanced RAG · pgvector · FastAPI</p>
+        <div class="icon-row">
+          <a class="chip-link" href="https://github.com/rubina23" target="_blank" rel="noopener">GitHub</a>
+          <a class="chip-link" href="#projects">Projects</a>
+          <button class="chip-link" id="copyBib" type="button">Copy BibTeX</button>
+          <a class="chip-link" href="#contact">Contact</a>
+        </div>
+      </div>
+      <div>
+        <div class="avatar-ring">
+          <img src="assets/avatar.jpg" alt="Rubina Begum" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'" />
+          <span class="avatar-fallback">RB</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2>Work Experience</h2>
+      <div class="box">
+        <div class="exp-card">
+          <div class="logo-box">NENC</div>
+          <div>
+            <div class="row-top">
+              <span class="role-title">Lecturer · North East Nursing College</span>
+              <span class="meta">South Surma, Sylhet</span>
+            </div>
+            <p class="card-body">Teaching computing courses and managing Computer & Language Lab (Room 401) inventory, hardware readiness, and academic notices.</p>
+          </div>
+        </div>
+        <div class="exp-card">
+          <div class="logo-box">ICT</div>
+          <div>
+            <div class="row-top">
+              <span class="role-title">ICT Lecturer</span>
+              <span class="meta">6+ Years Experience</span>
+            </div>
+            <p class="card-body">Delivered undergraduate lectures, supervised lab work, and mentored students in core computing and programming.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="highlights">
+      <h2>Research & Highlights</h2>
+      <div class="box">
+        <div class="row-top">
+          <span class="role-title">M.Sc. Thesis: Hallucination-Free Medical QA System using Advanced RAG</span>
+          <span class="meta">Interactive Pipeline</span>
+        </div>
+        <div class="stages">
+          <button class="stage-btn active" type="button" data-i="0">Ingestion</button>
+          <button class="stage-btn" type="button" data-i="1">pgvector</button>
+          <button class="stage-btn" type="button" data-i="2">Distance Gate</button>
+          <button class="stage-btn" type="button" data-i="3">Verification</button>
+          <button class="stage-btn" type="button" data-i="4">Query Logs</button>
+        </div>
+        <p class="card-body" id="stageDesc">Structures medical reference passages with source metadata for traceable retrieval.</p>
+        <pre id="bibText">@misc{begum2026medicalqa,
+  author = {Begum, Rubina},
+  title  = {Hallucination-Free Medical QA System using Advanced RAG},
+  year   = {2026},
+  note   = {M.Sc. (Engg.) Thesis in Computer Science and Engineering}
+}</pre>
+      </div>
+      <div class="grid-3">
+        <div class="box"><strong>6+ Years ICT</strong><p class="card-body">Classroom instruction and lab mentoring.</p></div>
+        <div class="box"><strong>pgvector & RAG</strong><p class="card-body">Cosine-distance retrieval and abstention checks.</p></div>
+        <div class="box"><strong>Healthcare NLP</strong><p class="card-body">Citation-first QA and query-gap auditing.</p></div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="grid-3">
+        <div class="box">
+          <strong>AI, ML & NLP</strong>
+          <div class="tags"><span class="tag">PyTorch</span><span class="tag">TensorFlow</span><span class="tag">Scikit-Learn</span><span class="tag">RAG</span></div>
+        </div>
+        <div class="box">
+          <strong>Backend & Vector DB</strong>
+          <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">pgvector</span></div>
+        </div>
+        <div class="box">
+          <strong>Data & Tooling</strong>
+          <div class="tags"><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Git</span><span class="tag">SQL</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="toolbar">
+        <input class="search" id="search" type="search" placeholder="Filter projects..." />
+        <button class="filter active" data-tag="ALL" type="button">All</button>
+        <button class="filter" data-tag="RAG" type="button">RAG</button>
+        <button class="filter" data-tag="Healthcare AI" type="button">Healthcare AI</button>
+        <button class="filter" data-tag="Systems" type="button">Systems</button>
+      </div>
+      <div class="grid-2" id="projGrid"></div>
+      <div class="grid-2" id="repoGrid" style="margin-top:12px;"><span class="meta">Loading GitHub repositories...</span></div>
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+      <div class="grid-2">
+        <div class="box"><strong>M.Sc. (Engg.) in CSE</strong><p class="card-body">Sylhet · Thesis on grounded medical QA.</p></div>
+        <div class="box"><strong>B.Sc. (Engg.) in CSE</strong><p class="card-body">Sylhet · Computer Science & Engineering.</p></div>
+      </div>
+    </section>
+
+    <section id="writing">
+      <h2>Writing</h2>
+      <div class="box">
+        <div class="row-top"><strong>Medium Technical Notes</strong><span class="meta">RAG & Vector DB</span></div>
+        <p class="card-body">Articles on retrieval thresholds, pgvector logging, and transitioning from teaching to AI engineering.</p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <div class="box">
+        <p class="card-body" style="margin:0;">https://rubina23.github.io/ · github.com/rubina23</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">© <span id="yr"></span> Rubina Begum · Sylhet, Bangladesh</div>
+  </footer>
+
+  <script>
+    const STAGES = [
+      "Structures medical reference passages with source metadata for traceable retrieval.",
+      "Retrieves top-k candidate chunks from pgvector using cosine distance.",
+      "Abstains or flags low-confidence matches when distance exceeds threshold.",
+      "Verifies generated claims against retrieved citations before returning an answer.",
+      "Logs unanswered and low-confidence queries to detect missing knowledge-base rules."
+    ];
+    const PROJECTS = [
+      { title: "Hallucination-Free Medical QA", desc: "Citation-grounded clinical QA with pgvector and abstention guardrails.", tags: ["RAG", "Healthcare AI", "Systems"], url: "https://github.com/rubina23" },
+      { title: "FastAPI RAG Service", desc: "Backend retrieval API with query logging and evaluation hooks.", tags: ["RAG", "Systems"], url: "https://github.com/rubina23" }
+    ];
+
+    document.getElementById("yr").textContent = new Date().getFullYear();
+
+    const root = document.documentElement;
+    root.setAttribute("data-theme", localStorage.getItem("theme") || "light");
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+      root.setAttribute("data-theme", next);
+      localStorage.setItem("theme", next);
+    });
+
+    const stageBtns = document.querySelectorAll(".stage-btn");
+    stageBtns.forEach(b => b.addEventListener("click", () => {
+      stageBtns.forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      document.getElementById("stageDesc").textContent = STAGES[Number(b.dataset.i)];
+    }));
+
+    document.getElementById("copyBib").addEventListener("click", async (e) => {
+      await navigator.clipboard.writeText(document.getElementById("bibText").textContent);
+      e.target.textContent = "Copied!";
+      setTimeout(() => (e.target.textContent = "Copy BibTeX"), 1400);
+    });
+
+    let activeTag = "ALL";
+    const projGrid = document.getElementById("projGrid");
+    const search = document.getElementById("search");
+    function drawProjects() {
+      const q = search.value.trim().toLowerCase();
+      const items = PROJECTS.filter(p => (activeTag === "ALL" || p.tags.includes(activeTag)) && (!q || `${p.title} ${p.desc} ${p.tags.join(" ")}`.toLowerCase().includes(q)));
+      projGrid.innerHTML = items.map(p => `
+        <div class="box">
+          <div class="row-top"><strong>${p.title}</strong><a class="meta" href="${p.url}" target="_blank" rel="noopener">Repo ↗</a></div>
+          <p class="card-body">${p.desc}</p>
+          <div class="tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+        </div>
+      `).join("") || `<span class="meta">No matching projects.</span>`;
+    }
+    search.addEventListener("input", drawProjects);
+    document.querySelectorAll(".filter").forEach(f => f.addEventListener("click", () => {
+      document.querySelectorAll(".filter").forEach(x => x.classList.remove("active"));
+      f.classList.add("active");
+      activeTag = f.dataset.tag;
+      drawProjects();
+    }));
+    drawProjects();
+
+    (async () => {
+      const repoGrid = document.getElementById("repoGrid");
+      try {
+        const res = await fetch("https://api.github.com/users/rubina23/repos?sort=updated&per_page=6");
+        if (!res.ok) throw 0;
+        const repos = (await res.json()).filter(r => !r.fork);
+        repoGrid.innerHTML = repos.map(r => `
+          <a class="box" style="text-decoration:none; display:flex; justify-content:space-between; align-items:center;" href="${r.html_url}" target="_blank" rel="noopener">
+            <span><strong>${r.name}</strong> <span class="meta">· ${r.language || "Code"}</span></span>
+            <span class="meta">★ ${r.stargazers_count}</span>
+          </a>
+        `).join("") || `<span class="meta">No public repositories found.</span>`;
+      } catch {
+        repoGrid.innerHTML = `<span class="meta">Could not load live GitHub repos right now.</span>`;
+      }
+    })();
+  </script>
+</body>
+</html>
+
+
+
+
+<!-- <!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rubina Begum — AI/ML & RAG Portfolio</title>
+  <meta name="description" content="Rubina Begum — M.Sc. (Engg.) Candidate in CSE, Lecturer, and AI/ML researcher focusing on RAG and Medical QA." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
       --surface: #f8fafc;
       --text: #0f172a;
       --muted: #475569;
@@ -375,7 +758,7 @@
     })();
   </script>
 </body>
-</html>
+</html> -->
 
 
 
