@@ -3,6 +3,342 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rubina Begum — AI/ML & RAG Portfolio</title>
+  <meta name="description" content="Rubina Begum — M.Sc. (Engg.) Candidate in CSE, Lecturer, and AI/ML researcher." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f5f0;
+      --surface: #ffffff;
+      --surface-2: #efece4;
+      --text: #111827;
+      --muted: #4b5563;
+      --line: #e2ddd2;
+      --accent: #0f766e;
+      --accent-2: #0284c7;
+      --soft: rgba(15, 118, 110, 0.1);
+      --shadow: 0 12px 32px rgba(17, 24, 39, 0.06);
+    }
+    [data-theme="dark"] {
+      --bg: #0b1017;
+      --surface: #121a24;
+      --surface-2: #1b2533;
+      --text: #e5edf5;
+      --muted: #9fb0c3;
+      --line: #263344;
+      --accent: #2dd4bf;
+      --accent-2: #38bdf8;
+      --soft: rgba(45, 212, 191, 0.12);
+      --shadow: 0 16px 38px rgba(0, 0, 0, 0.42);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background:
+        radial-gradient(820px 420px at 12% 0%, var(--soft), transparent 65%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: color-mix(in srgb, var(--bg) 85%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 14px; }
+    .brand { font-family: 'Newsreader', Georgia, serif; font-size: 1.45rem; font-weight: 600; color: var(--text); text-decoration: none; }
+    .brand span { color: var(--accent); font-style: italic; }
+    .nav-links { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; }
+    .nav-links a:hover { color: var(--accent); }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 9px 15px; border-radius: 10px; border: 1px solid var(--line);
+      background: var(--surface); color: var(--text); font-size: 0.88rem; font-weight: 600;
+      cursor: pointer; text-decoration: none; transition: 0.16s ease;
+    }
+    .btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff; border: none;
+    }
+    [data-theme="dark"] .btn-primary { color: #05161a; }
+    section { padding: 48px 0; border-top: 1px solid var(--line); }
+    .hero {
+      border-top: none; padding: 56px 0 38px;
+      display: grid; grid-template-columns: 1.45fr 0.55fr; gap: 30px; align-items: center;
+    }
+    h1, h2 { font-family: 'Newsreader', Georgia, serif; font-weight: 600; margin: 0 0 10px; letter-spacing: -0.015em; }
+    h1 { font-size: clamp(2.35rem, 4.5vw, 3.35rem); line-height: 1.08; }
+    h1 em { color: var(--accent); font-style: italic; }
+    h2 { font-size: 1.85rem; }
+    .lead, .muted { color: var(--muted); }
+    .avatar-box { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .avatar-wrap {
+      position: relative; width: 184px; height: 184px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      padding: 4px; box-shadow: var(--shadow);
+    }
+    .avatar-inner {
+      width: 100%; height: 100%; border-radius: 50%; overflow: hidden;
+      background: var(--surface); display: grid; place-items: center;
+      font-family: 'Newsreader', Georgia, serif; font-size: 2.5rem; font-weight: 600; color: var(--accent);
+    }
+    .avatar-inner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 16px; padding: 22px; box-shadow: var(--shadow);
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 16px; }
+    .pipeline { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 14px 0; }
+    .stage {
+      padding: 11px 10px; border-radius: 10px; border: 1px solid var(--line);
+      background: var(--surface-2); color: var(--text); text-align: left; cursor: pointer; font-size: 0.85rem; font-weight: 600;
+    }
+    .stage.active { border-color: var(--accent); background: var(--soft); color: var(--accent); }
+    .timeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .tag {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.74rem;
+      padding: 4px 9px; border-radius: 999px; background: var(--surface-2); color: var(--muted);
+    }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; align-items: center; }
+    .search {
+      flex: 1; min-width: 210px; padding: 9px 13px; border-radius: 10px;
+      border: 1px solid var(--line); background: var(--surface); color: var(--text);
+    }
+    .filter-btn.active { border-color: var(--accent); color: var(--accent); background: var(--soft); }
+    .repo-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line);
+      background: var(--surface); text-decoration: none; color: var(--text);
+    }
+    .repo-item:hover { border-color: var(--accent); }
+    pre {
+      background: var(--surface-2); padding: 14px; border-radius: 12px;
+      overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; margin: 12px 0 0;
+    }
+    footer { padding: 28px 0 44px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+    @media (max-width: 780px) {
+      .hero, .timeline { grid-template-columns: 1fr; }
+      .hero > div:first-child { text-align: center; }
+      .hero .toolbar { justify-content: center; }
+      .pipeline { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top">Rubina<span>.ai</span></a>
+      <nav class="nav-links">
+        <a href="#rag">RAG Pipeline</a>
+        <a href="#timeline">Timeline</a>
+        <a href="#projects">Projects</a>
+        <a href="#github">GitHub</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="btn" id="themeToggle" type="button">Light / Dark</button>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <div>
+        <div class="tag" style="display:inline-block; margin-bottom:12px; color:var(--accent); background:var(--soft);">
+          Healthcare AI • RAG • M.Sc. (Engg.) CSE
+        </div>
+        <h1>Rubina <em>Begum</em></h1>
+        <p class="lead">
+          M.Sc. (Engg.) Candidate in CSE and Lecturer (6+ years ICT teaching experience).
+          Building hallucination-free medical QA, pgvector retrieval, and citation-grounded RAG systems.
+        </p>
+        <div class="toolbar">
+          <a class="btn btn-primary" href="#contact">Contact & CV</a>
+          <button class="btn" id="copyPitch" type="button">Copy Pitch</button>
+          <a class="btn" href="https://github.com/rubina23" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="avatar-box">
+        <div class="avatar-wrap">
+          <div class="avatar-inner">
+            <img src="assets/avatar.jpg" alt="Rubina Begum" onerror="this.remove();" />
+            <span>RB</span>
+          </div>
+        </div>
+        <span class="muted" style="font-size:0.86rem;">Sylhet, Bangladesh</span>
+      </div>
+    </section>
+
+    <section id="rag">
+      <h2>Interactive RAG Architecture</h2>
+      <div class="card">
+        <strong>Thesis: Hallucination-Free Medical QA System using Advanced RAG</strong>
+        <div class="pipeline">
+          <button class="stage active" type="button" data-i="0">1. Ingestion</button>
+          <button class="stage" type="button" data-i="1">2. pgvector</button>
+          <button class="stage" type="button" data-i="2">3. Distance Gate</button>
+          <button class="stage" type="button" data-i="3">4. Grounding</button>
+          <button class="stage" type="button" data-i="4">5. Query Logs</button>
+        </div>
+        <p class="muted" id="stageDesc" style="margin:0 0 12px;">
+          Structures medical reference passages with source metadata for traceable retrieval.
+        </p>
+        <button class="btn" id="copyBib" type="button">Copy BibTeX</button>
+        <pre id="bibText">@misc{begum2026medicalqa,
+  author = {Begum, Rubina},
+  title  = {Hallucination-Free Medical QA System using Advanced RAG},
+  year   = {2026},
+  note   = {M.Sc. (Engg.) Thesis in Computer Science and Engineering}
+}</pre>
+      </div>
+    </section>
+
+    <section id="timeline">
+      <h2>Research & Teaching Timeline</h2>
+      <div class="timeline">
+        <div class="card"><strong>6+ Years ICT Teaching</strong><p class="muted" style="margin:6px 0 0;">Lectures, lab mentoring, and curriculum delivery.</p></div>
+        <div class="card"><strong>Lab & Systems</strong><p class="muted" style="margin:6px 0 0;">Lecturer at North East Nursing College, Sylhet; Room 401 lab ops.</p></div>
+        <div class="card"><strong>M.Sc. Thesis & RAG</strong><p class="muted" style="margin:6px 0 0;">FastAPI, pgvector, distance thresholds, and grounded QA.</p></div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="toolbar">
+        <input class="search" id="search" type="search" placeholder="Filter projects..." />
+        <button class="btn filter-btn active" data-tag="ALL" type="button">All</button>
+        <button class="btn filter-btn" data-tag="RAG" type="button">RAG</button>
+        <button class="btn filter-btn" data-tag="Healthcare AI" type="button">Healthcare AI</button>
+        <button class="btn filter-btn" data-tag="Systems" type="button">Systems</button>
+      </div>
+      <div class="grid" id="projectsGrid"></div>
+    </section>
+
+    <section id="github">
+      <h2>Live GitHub Repositories</h2>
+      <div class="grid" id="repoGrid"><p class="muted">Loading repositories...</p></div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <div class="card">
+        <p class="muted" style="margin:0;">
+          Portfolio: <strong>https://rubina23.github.io/</strong> • GitHub: <strong>https://github.com/rubina23</strong>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© <span id="year"></span> Rubina Begum • GitHub Pages</div>
+  </footer>
+
+  <script>
+    const STAGE_TEXT = [
+      "Structures medical reference passages with source metadata for traceable retrieval.",
+      "Retrieves top-k candidate chunks from pgvector using cosine distance.",
+      "Abstains or flags low-confidence matches when distance exceeds threshold.",
+      "Verifies generated claims against retrieved citations before returning an answer.",
+      "Logs unanswered and low-confidence queries to detect missing knowledge-base rules."
+    ];
+    const PROJECTS = [
+      { title: "Hallucination-Free Medical QA", desc: "Citation-grounded clinical QA with pgvector and abstention guardrails.", tags: ["RAG", "Healthcare AI", "Systems"], url: "https://github.com/rubina23" },
+      { title: "FastAPI RAG Agent", desc: "Backend retrieval service with query logging and evaluation hooks.", tags: ["RAG", "Systems"], url: "https://github.com/rubina23" },
+      { title: "Evaluation & Grounding Notes", desc: "Benchmarks on faithfulness, context precision, and failure modes.", tags: ["Healthcare AI", "RAG"], url: "https://github.com/rubina23" }
+    ];
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const root = document.documentElement;
+    root.setAttribute("data-theme", localStorage.getItem("theme") || "light");
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+      root.setAttribute("data-theme", next);
+      localStorage.setItem("theme", next);
+    });
+
+    const stages = document.querySelectorAll(".stage");
+    const stageDesc = document.getElementById("stageDesc");
+    stages.forEach(s => s.addEventListener("click", () => {
+      stages.forEach(x => x.classList.remove("active"));
+      s.classList.add("active");
+      stageDesc.textContent = STAGE_TEXT[Number(s.dataset.i)];
+    }));
+
+    document.getElementById("copyBib").addEventListener("click", async (e) => {
+      await navigator.clipboard.writeText(document.getElementById("bibText").textContent);
+      e.target.textContent = "Copied!";
+      setTimeout(() => (e.target.textContent = "Copy BibTeX"), 1400);
+    });
+
+    document.getElementById("copyPitch").addEventListener("click", async (e) => {
+      const pitch = "Rubina Begum — M.Sc. (Engg.) CSE candidate and Lecturer (6+ yrs ICT) focusing on hallucination-free medical QA, pgvector retrieval, and citation-grounded RAG systems.";
+      await navigator.clipboard.writeText(pitch);
+      e.target.textContent = "Copied!";
+      setTimeout(() => (e.target.textContent = "Copy Pitch"), 1400);
+    });
+
+    let activeTag = "ALL";
+    const grid = document.getElementById("projectsGrid");
+    const search = document.getElementById("search");
+    function renderProjects() {
+      const q = search.value.trim().toLowerCase();
+      const list = PROJECTS.filter(p => (activeTag === "ALL" || p.tags.includes(activeTag)) && (!q || `${p.title} ${p.desc} ${p.tags.join(" ")}`.toLowerCase().includes(q)));
+      grid.innerHTML = list.map(p => `
+        <article class="card">
+          <strong>${p.title}</strong>
+          <p class="muted" style="margin:6px 0 0;">${p.desc}</p>
+          <div class="tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+          <div style="margin-top:14px;"><a href="${p.url}" target="_blank" rel="noopener" style="color:var(--accent); font-weight:600; text-decoration:none;">Repository →</a></div>
+        </article>
+      `).join("") || `<p class="muted">No matching projects.</p>`;
+    }
+    search.addEventListener("input", renderProjects);
+    document.querySelectorAll(".filter-btn").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll(".filter-btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      activeTag = b.dataset.tag;
+      renderProjects();
+    }));
+    renderProjects();
+
+    (async () => {
+      const repoGrid = document.getElementById("repoGrid");
+      try {
+        const res = await fetch("https://api.github.com/users/rubina23/repos?sort=updated&per_page=6");
+        if (!res.ok) throw 0;
+        const repos = (await res.json()).filter(r => !r.fork);
+        repoGrid.innerHTML = repos.map(r => `
+          <a class="repo-item" href="${r.html_url}" target="_blank" rel="noopener">
+            <span><strong>${r.name}</strong></span>
+            <span>★ ${r.stargazers_count}</span>
+          </a>
+        `).join("") || `<p class="muted">No public repositories found.</p>`;
+      } catch {
+        repoGrid.innerHTML = `<p class="muted">Unable to load live GitHub repos right now.</p>`;
+      }
+    })();
+  </script>
+</body>
+</html>
+
+
+
+
+
+<!-- <!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rubina Begum — AI/ML & RAG Research Portfolio</title>
   <meta name="description" content="Rubina Begum — M.Sc. (Engg.) Candidate in CSE, Lecturer, and Researcher in Hallucination-Free Medical QA and RAG Systems." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -281,7 +617,7 @@
     })();
   </script>
 </body>
-</html>
+</html> -->
 
 
 
